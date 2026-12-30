@@ -1,0 +1,2 @@
+* pom.xml: gevraagd aan Gemini om het voorbeeld uit de les aan te vullen met wat ik nodig heb voor mijn project en dat naar het pom.xml bestand gekopieerd 
+* Lokaal.java gaf een foutmelding ("Cannot resolve table 'lokaal'"), gevraagd aan Gemini hoe dat kwam en hoe ik het kon oplossen: opgelost met de app opnieuw te runnen
