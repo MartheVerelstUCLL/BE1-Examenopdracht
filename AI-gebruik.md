@@ -1,2 +1,3 @@
 * pom.xml: gevraagd aan Gemini om het voorbeeld uit de les aan te vullen met wat ik nodig heb voor mijn project en dat naar het pom.xml bestand gekopieerd 
-* Lokaal.java gaf een foutmelding ("Cannot resolve table 'lokaal'"), gevraagd aan Gemini hoe dat kwam en hoe ik het kon oplossen: opgelost met de app opnieuw te runnen
+* Lokaal.java gaf een foutmelding ("Cannot resolve table 'room'"), gevraagd aan Gemini hoe dat kwam en hoe ik het kon oplossen: opgelost met de app opnieuw te runnen
+* LokaalService.java had probleempjes in getLokalenByCampus en createLokaal, maar ik zag niet welke. Gemini wist me te zeggen dat ik een tikfout had gemaakt (findByNameIgnoreCases) en dat ik String campusName moest gebruiken in plaats van Campus campus, omdat ik in mijn campusRepository een string verwacht 

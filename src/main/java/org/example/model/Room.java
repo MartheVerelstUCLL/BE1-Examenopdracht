@@ -6,8 +6,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name="lokaal", uniqueConstraints = @UniqueConstraint(columnNames = {"name", "campus_name"}))
-public class Lokaal {
+@Table(name="room", uniqueConstraints = @UniqueConstraint(columnNames = {"name", "campus_name"}))
+public class Room {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,14 +28,13 @@ public class Lokaal {
 
 @ManyToOne
 @JoinColumn(name = "campus_name", nullable = false)
-@NotNull(message="Campus is verplicht")
 private  Campus campus;
 
-public Lokaal() {
+public Room() {
 
 }
 
-public Lokaal(String name, String type, int capacity, String firstNameLastName, int floor, Campus campus){
+public Room(String name, String type, int capacity, String firstNameLastName, int floor, Campus campus){
     this.name = name;
     this.type = type;
     this.capacity = capacity;

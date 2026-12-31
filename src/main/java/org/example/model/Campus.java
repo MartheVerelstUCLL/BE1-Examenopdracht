@@ -1,5 +1,6 @@
 package org.example.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -13,18 +14,18 @@ import java.util.List;
 @Entity
 public class Campus {
     @Id
-    @NotBlank(message="Naam is verplicht")
+    @NotBlank(message = "Naam is verplicht")
     private String name;
 
-    @NotBlank(message="Adres is verplicht")
+    @NotBlank(message = "Adres is verplicht")
     private String address;
 
-    // gebruik int want dat kan sowieso niet null zijn
-    @Min(value=0, message="Aantal parkeerplaatsen kan niet minder zijn dan 0")
+    @Min(value = 0, message = "Aantal parkeerplaatsen kan niet minder zijn dan 0")
     private int parkingSpaces;
 
     @OneToMany(mappedBy = "campus", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Lokaal> lokalen = new ArrayList<>();
+    @JsonIgnore
+    private List<Room> rooms = new ArrayList<>();
 
     public Campus() {
     }
@@ -59,14 +60,15 @@ public class Campus {
         this.parkingSpaces = parkingSpaces;
     }
 
-    public List<Lokaal> getLokalen(){
-        return lokalen;
+    public List<Room> getRooms() {
+        return rooms;
     }
 
-    public void setLokalen(List<Lokaal> lokalen){
-        this.lokalen = lokalen;
+    public void setRooms(List<Room> rooms) {
+        this.rooms = rooms;
     }
-    public int getAantalLokalen(){
-        return lokalen.size();
+
+    public int getNumberOfRooms() {
+        return rooms.size();
     }
 }
